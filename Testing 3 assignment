@@ -1,0 +1,46 @@
+How Dataproviders differ from Parameters?
+Dataproviders are Dynamic data suppliers and defined using @DataProvider, Whereas parameters are static values passed from testng.xml.
+The source of Dataprovider are java method and for parameter testng.xml.
+Multiple execution can be done using Dataprovider. Mulitiple execution cannot be done using parameter.
+
+Login to https://www.saucedemo.com/ using all usernames provided by using dataproviders in TestNG.
+package Exercise;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+
+public class TestngPractice {
+    @DataProvider(name = "loginUsers")
+    public Object[][] loginData() {
+        return new Object[][] {
+            {"standard_user"},
+            {"locked_out_user"},
+            {"problem_user"},
+            {"performance_glitch_user"},
+            {"error_user"},
+            {"visual_user"}
+        };
+    }
+
+    @Test(dataProvider = "loginUsers")
+    public void loginTest(String username) {
+
+        WebDriver driver = new ChromeDriver();
+        driver.manage().window().maximize();
+
+        driver.get("https://www.saucedemo.com/");
+
+        driver.findElement(By.id("user-name")).sendKeys(username);
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+        driver.findElement(By.id("login-button")).click();
+
+        System.out.println("Login attempted with user: " + username);
+
+        driver.quit();
+    }
+}
+	
